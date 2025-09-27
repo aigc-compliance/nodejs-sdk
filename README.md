@@ -1,314 +1,455 @@
-# AIGC Compliance SDKs
+# AIGC Compliance Node.js SDK
 
-Official SDKs for AIGC Compliance API in multiple programming languages.
+[![npm version](https://badge.fury.io/js/%40aigc-compliance%2Fsdk.svg)](https://badge.fury.io/js/%40aigc-compliance%2Fsdk)
+[![Node.js 14+](https://img.shields.io/badge/node-14+-green.svg)](https://nodejs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-4.5+-blue.svg)](https://www.typescriptlang.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-## Available SDKs
-
-- **Python** (`aigc-compliance`) - PyPI
-- **Node.js** (`@aigc-compliance/sdk`) - npm  
-- **PHP** (`aigc-compliance/php-sdk`) - Packagist
-- **Java** (`com.aigc-compliance:java-sdk`) - Maven Central
-- **Go** (`github.com/aigc-compliance/go-sdk`) - Go Modules
-
-## Quick Start
-
-Each SDK is 100% compliant with the official API documentation at https://www.aigc-compliance.com/docs AIGC Compliance SDK - Complete Implementation Suite
-
-This repository contains the **complete implementation** of all SDKs and backend services for the AIGC Compliance API, making everything promised in the official documentation **100% real and functional**.
-
-## 📦 What's Included
-
-### 🛠️ Official SDKs (5 Languages)
-- **🐍 Python SDK** - Ready for PyPI
-- **🟨 Node.js/TypeScript SDK** - Ready for npm  
-- **🐘 PHP SDK** - Ready for Packagist
-- **☕ Java SDK** - Ready for Maven Central
-- **🔷 Go SDK** - Ready for Go Modules
-
-### ⚡ FastAPI Backend Implementation
-- **Complete API server** with all documented endpoints
-- **Enterprise-grade features** (webhooks, analytics, batch processing)
-- **Production-ready** with security, rate limiting, and CORS
-
-### 📜 Publication Scripts
-- **Automated deployment scripts** for all platforms
-- **Professional CI/CD ready** workflows
-- **Quality assurance** with tests and validation
-
----
-
-## 🎯 Features Implemented
-
-### ✅ Core API Endpoints
-- `/comply` - Content compliance verification
-- `/v1/tag` - Content tagging and categorization  
-- `/v1/batch` - Batch processing for multiple files
-- `/v1/analytics` - Enterprise analytics and metrics
-- `/v1/webhooks` - Webhook management system
-- `/quota` - Quota and usage management
-
-### ✅ All SDKs Include
-- **Complete API coverage** - All endpoints supported
-- **File upload support** - Multipart form handling
-- **Enterprise features** - Webhooks, analytics, batch processing  
-- **Robust error handling** - Comprehensive exception hierarchy
-- **Type safety** - Full typing where applicable (TypeScript, Python)
-- **Comprehensive tests** - Unit tests with high coverage
-- **Professional documentation** - Complete usage guides
-
-### ✅ Production Ready
-- **Authentication** - API key based security
-- **Rate limiting** - Configurable request throttling
-- **CORS support** - Cross-origin resource sharing
-- **File validation** - MIME type and size checking
-- **Error consistency** - Standardized error responses across all SDKs
-- **Logging** - Structured logging for monitoring
-
----
+Official Node.js SDK for AIGC Compliance API - AI content detection and watermarking with EU GDPR and China Cybersecurity Law compliance.
 
 ## 🚀 Quick Start
 
-### Python SDK
+### Installation
+
 ```bash
-cd python-sdk
-pip install -e .
+npm install @aigc-compliance/sdk
 ```
 
-```python
-from aigc_compliance import ComplianceClient
-
-client = ComplianceClient(api_key="your-api-key")
-result = client.comply("path/to/content.jpg")
-print(result.is_compliant)
-```
-
-### Node.js SDK
-```bash
-cd nodejs-sdk
-npm install
-```
+### Basic Usage
 
 ```typescript
-import { ComplianceClient } from 'aigc-compliance-sdk';
+import { ComplianceClient } from '@aigc-compliance/sdk';
+import fs from 'fs';
 
-const client = new ComplianceClient('your-api-key');
-const result = await client.comply('path/to/content.jpg');
-console.log(result.isCompliant);
+// Initialize client
+const client = new ComplianceClient({
+  apiKey: 'your_api_key_here'
+});
+
+// Process image for AI detection and compliance
+// Basic compliance request (EXACT match with documentation)
+const image = fs.readFileSync('ai-generated-image.jpg');
+const result = await client.comply(image, { region: 'EU' });
+
+console.log(`Status: ${result.status}`);
+console.log(`Region Applied: ${result.region_applied}`);
+console.log(`File Hash: ${result.file_hash}`);
+console.log(`Download URL: ${result.download_url}`);
+console.log(`Processing Time: ${result.processing_time_ms}ms`);
 ```
 
-### PHP SDK
-```bash
-cd php-sdk
-composer install
+### JavaScript (CommonJS)
+
+```javascript
+const { ComplianceClient } = require('@aigc-compliance/sdk');
+const fs = require('fs');
+
+const client = new ComplianceClient({
+  apiKey: 'your_api_key_here'
+});
+
+// Advanced request with all options (Professional plan example)
+const logoFile = fs.readFileSync('logo.png');
+const result = await client.comply(fs.readFileSync('image.jpg'), {
+  region: 'CN',
+  watermark_text: 'Company Name',
+  watermark_position: 'bottom-left',
+  logo_file: logoFile,
+  include_base64: true,
+  save_to_disk: true
+});
+
+console.log('Processing completed:', result.status);
+    console.log(`AI Generated: ${result.is_ai_generated}`);
+  })
+  .catch(console.error);
 ```
 
-```php
-<?php
-require_once 'vendor/autoload.php';
+## 🌍 Compliance Regions
 
-use AigcCompliance\ComplianceClient;
-
-$client = new ComplianceClient('your-api-key');
-$result = $client->comply('path/to/content.jpg');
-echo $result['is_compliant'] ? 'Compliant' : 'Non-compliant';
+### EU GDPR Compliance
+```typescript
+const result = await client.comply(image, { region: 'eu' });
+// Returns basic compliance metadata
 ```
 
-### Java SDK
-```bash
-cd java-sdk
-mvn install
+### China Cybersecurity Law Compliance
+```typescript
+const result = await client.comply(image, { 
+  region: 'cn',
+  watermarkText: 'AI生成内容',
+  metadataLevel: 'detailed'
+});
+// Returns enhanced metadata with Chinese regulatory compliance
 ```
 
-```java
-import com.aigccompliance.ComplianceClient;
+## 📖 Features
 
-ComplianceClient client = new ComplianceClient("your-api-key");
-ComplianceResponse result = client.comply(new File("path/to/content.jpg"));
-System.out.println("Compliant: " + result.isCompliant());
+### ✅ Core Features (All Plans)
+- **AI Content Detection**: Advanced ML models for AI-generated content identification
+- **Watermarking**: Automatic watermark application with custom text and logos
+- **Multi-Region Compliance**: EU GDPR and China Cybersecurity Law support
+- **Rate Limiting**: Built-in rate limit handling with exponential backoff
+- **Error Handling**: Comprehensive error types with detailed messages
+- **TypeScript Support**: Full type definitions included
+
+### 🚀 Pro Features
+- **Custom Watermarks**: Personalized watermark text and positioning
+- **Metadata Levels**: Basic and detailed compliance metadata
+- **Legacy Support**: `/v1/tag` endpoint for URL-based processing
+
+### 🏢 Enterprise Features
+- **Batch Processing**: Process up to 100 images in a single request
+- **Webhooks**: Real-time notifications for completed processing
+- **Advanced Analytics**: Detailed usage statistics and insights
+- **Custom Metadata**: Attach additional metadata to processing requests
+
+## 📚 API Reference
+
+### ComplianceClient Constructor
+
+```typescript
+new ComplianceClient({
+  apiKey: string;
+  baseURL?: string;           // Custom API base URL
+  timeout?: number;           // Request timeout (default: 30000ms)
+  maxRetries?: number;        // Max retry attempts (default: 3)
+  userAgent?: string;         // Custom user agent
+})
 ```
 
-### Go SDK
-```bash
-cd go-sdk
-go mod tidy
+### Core Methods
+
+#### comply()
+Process image for AI detection and compliance watermarking.
+
+```typescript
+async comply(
+  image: Buffer | string,               // Image buffer or file path
+  options?: {
+    region?: 'eu' | 'cn';              // Compliance region
+    watermarkText?: string;             // Custom watermark text
+    watermarkLogo?: boolean;            // Apply logo watermark (default: true)
+    metadataLevel?: 'basic' | 'detailed'; // Metadata detail level
+    customMetadata?: Record<string, any>; // Additional metadata (Enterprise)
+  }
+): Promise<ComplianceResponse>
 ```
 
-```go
-package main
+**Example:**
+```typescript
+// From file path
+const result1 = await client.comply('path/to/image.jpg', {
+  region: 'eu',
+  watermarkText: 'AI Generated Content'
+});
 
-import (
-    "context"
-    "github.com/aigc-compliance/go-sdk"
-)
+// From buffer
+const imageBuffer = fs.readFileSync('image.jpg');
+const result2 = await client.comply(imageBuffer, {
+  region: 'cn',
+  metadataLevel: 'detailed'
+});
+```
 
-func main() {
-    client := compliance.NewClient("your-api-key")
-    result, err := client.Comply(context.Background(), "path/to/content.jpg")
-    if err != nil {
-        panic(err)
-    }
-    println("Compliant:", result.IsCompliant)
+**Response:**
+```typescript
+interface ComplianceResponse {
+  is_ai_generated: boolean;
+  confidence: number;
+  watermark_applied: boolean;
+  processing_time_ms: number;
+  quota_remaining: number;
+  compliance_metadata: {
+    ai_generated_probability: number;
+    content_type: string;
+    processing_timestamp: string;
+    gdpr_compliant: boolean;  // EU region
+    // For China region (detailed):
+    cybersecurity_law_compliance?: boolean;
+    watermark_info?: WatermarkInfo;
+    content_labeling?: ContentLabeling;
+  };
+  _rateLimitInfo?: RateLimitInfo;
 }
 ```
 
----
+#### tag() (Legacy - Pro/Enterprise)
+Process image from URL.
 
-## 🏗️ FastAPI Backend
+```typescript
+async tag(
+  imageUrl: string,
+  options?: {
+    region?: 'eu' | 'cn';
+    watermarkText?: string;
+    watermarkLogo?: boolean;
+    metadataLevel?: 'basic' | 'detailed';
+  }
+): Promise<ComplianceResponse>
+```
 
-### Start the Server
+**Example:**
+```typescript
+const result = await client.tag('https://example.com/image.jpg', {
+  region: 'cn',
+  watermarkText: 'AI生成内容'
+});
+```
+
+#### batchProcess() (Enterprise)
+Process multiple images in batch.
+
+```typescript
+async batchProcess(
+  items: BatchItem[],           // Max 100 items
+  options?: {
+    region?: 'eu' | 'cn';
+    watermarkLogo?: boolean;
+    metadataLevel?: 'basic' | 'detailed';
+  }
+): Promise<BatchResponse>
+```
+
+**Example:**
+```typescript
+const items = [
+  { 
+    id: 'img1', 
+    image: fs.readFileSync('image1.jpg'),
+    custom_metadata: { source: 'upload' }
+  },
+  { 
+    id: 'img2', 
+    image: fs.readFileSync('image2.jpg'),
+    custom_metadata: { source: 'api' }
+  }
+];
+
+const result = await client.batchProcess(items, { region: 'eu' });
+console.log(`Processed: ${result.successful}/${result.total_processed}`);
+```
+
+#### getAnalytics() (Enterprise)
+Get usage analytics and insights.
+
+```typescript
+async getAnalytics(options?: {
+  period?: 'day' | 'week' | 'month';
+  startDate?: string;          // YYYY-MM-DD
+  endDate?: string;            // YYYY-MM-DD
+}): Promise<AnalyticsResponse>
+```
+
+**Example:**
+```typescript
+// Monthly analytics
+const monthly = await client.getAnalytics({ period: 'month' });
+
+// Custom period
+const custom = await client.getAnalytics({
+  startDate: '2024-01-01',
+  endDate: '2024-01-31'
+});
+```
+
+#### Webhook Management (Enterprise)
+
+```typescript
+// Register webhook
+const webhook = await client.registerWebhook({
+  url: 'https://your-app.com/webhooks/compliance',
+  events: ['compliance.completed', 'batch.finished'],
+  secret: 'your_webhook_secret'
+});
+
+// List webhooks
+const webhooks = await client.listWebhooks();
+
+// Delete webhook
+await client.deleteWebhook(webhook.webhook_id);
+```
+
+## 🔧 Advanced Usage
+
+### Error Handling
+
+```typescript
+import {
+  ComplianceClient,
+  ComplianceAuthenticationError,
+  ComplianceQuotaExceededError,
+  ComplianceRateLimitError,
+  ComplianceValidationError
+} from '@aigc-compliance/sdk';
+
+try {
+  const result = await client.comply(image);
+} catch (error) {
+  if (error instanceof ComplianceAuthenticationError) {
+    console.error('Invalid API key');
+  } else if (error instanceof ComplianceQuotaExceededError) {
+    console.error(`Quota exceeded: ${error.quotaUsed}/${error.quotaLimit}`);
+  } else if (error instanceof ComplianceRateLimitError) {
+    console.error(`Rate limited. Retry after ${error.retryAfter}s`);
+  } else if (error instanceof ComplianceValidationError) {
+    console.error('Validation error:', error.fieldErrors);
+  }
+}
+```
+
+### Custom Configuration
+
+```typescript
+const client = new ComplianceClient({
+  apiKey: 'your_key',
+  baseURL: 'https://custom-api.example.com',
+  timeout: 60000,      // 60 seconds
+  maxRetries: 5,
+  userAgent: 'MyApp/1.0'
+});
+```
+
+### Rate Limit Information
+
+```typescript
+const result = await client.comply(image);
+if (result._rateLimitInfo) {
+  console.log(`Rate limit: ${result._rateLimitInfo.remaining}/${result._rateLimitInfo.limit}`);
+  console.log(`Resets at: ${result._rateLimitInfo.reset}`);
+}
+```
+
+### Environment Variables
+
+```typescript
+// Set API key via environment
+const client = new ComplianceClient({
+  apiKey: process.env.AIGC_API_KEY!
+});
+```
+
+## 📊 Response Examples
+
+### Basic EU Response
+```json
+{
+  "is_ai_generated": true,
+  "confidence": 0.95,
+  "watermark_applied": true,
+  "processing_time_ms": 1250,
+  "quota_remaining": 245,
+  "compliance_metadata": {
+    "ai_generated_probability": 0.95,
+    "content_type": "image/jpeg",
+    "processing_timestamp": "2024-01-15T10:30:45Z",
+    "gdpr_compliant": true
+  }
+}
+```
+
+### Detailed China Response
+```json
+{
+  "is_ai_generated": true,
+  "confidence": 0.97,
+  "watermark_applied": true,
+  "processing_time_ms": 1450,
+  "quota_remaining": 244,
+  "compliance_metadata": {
+    "ai_generated_probability": 0.97,
+    "content_type": "image/jpeg",
+    "processing_timestamp": "2024-01-15T10:30:45Z",
+    "cybersecurity_law_compliance": true,
+    "watermark_info": {
+      "text": "AI生成内容",
+      "logo_applied": true,
+      "position": "bottom-right",
+      "transparency": 0.7
+    },
+    "content_labeling": {
+      "category": "ai_generated",
+      "compliance_level": "full",
+      "regulatory_notes": "符合网络安全法要求"
+    }
+  }
+}
+```
+
+## 🔐 Authentication
+
+1. **Get API Key**: Sign up at [AIGC Compliance Dashboard](https://www.aigc-compliance.com/dashboard)
+2. **Set API Key**: 
+   ```typescript
+   // Method 1: Direct initialization
+   const client = new ComplianceClient({ apiKey: 'sk_live_...' });
+   
+   // Method 2: Environment variable
+   const client = new ComplianceClient({ apiKey: process.env.AIGC_API_KEY });
+   ```
+
+## 📈 Plans & Quotas
+
+| Plan | Monthly Quota | Features |
+|------|---------------|----------|
+| **Free** | 10 requests | Basic detection, EU watermarks |
+| **Starter** | 100 requests | Custom watermarks, both regions |
+| **Pro** | 1,000 requests | Legacy endpoints, detailed metadata |
+| **Enterprise** | 10,000+ requests | Batch processing, webhooks, analytics |
+
+## 🛠️ Development
+
+### Requirements
+- Node.js 14+
+- TypeScript 4.5+ (for TypeScript usage)
+
+### Building from Source
+
 ```bash
-cd fastapi-implementation
-pip install -r requirements.txt
-uvicorn main:app --reload
+# Clone repository
+git clone https://github.com/aigc-compliance/nodejs-sdk.git
+cd nodejs-sdk
+
+# Install dependencies
+npm install
+
+# Build TypeScript
+npm run build
+
+# Run tests
+npm test
+
+# Run tests with coverage
+npm run test:coverage
 ```
 
-### API Documentation
-- **Swagger UI:** http://localhost:8000/docs
-- **ReDoc:** http://localhost:8000/redoc
+### Testing
 
----
+```typescript
+import { ComplianceClient } from '@aigc-compliance/sdk';
 
-## 📦 Publication
-
-Each SDK includes a professional publication script:
-
-```bash
-# Publish Python SDK to PyPI
-cd python-sdk && ./publish_python.sh
-
-# Publish Node.js SDK to npm
-cd nodejs-sdk && ./publish_nodejs.sh
-
-# Publish PHP SDK to Packagist  
-cd php-sdk && ./publish_php.sh
-
-# Publish Java SDK to Maven Central
-cd java-sdk && ./publish_java.sh
-
-# Publish Go SDK to Go Modules
-cd go-sdk && ./publish_go.sh
+describe('AIGC Compliance SDK', () => {
+  const client = new ComplianceClient({ apiKey: 'test_key' });
+  
+  it('should detect AI generated content', async () => {
+    const result = await client.comply(testImageBuffer);
+    expect(typeof result.is_ai_generated).toBe('boolean');
+  });
+});
 ```
 
----
+## 🔗 Links
 
-## 🧪 Testing
+- **npm Package**: https://www.npmjs.com/package/@aigc-compliance/sdk
+- **Dashboard**: https://www.aigc-compliance.com/dashboard
+- **Documentation**: https://www.aigc-compliance.com/docs
+- **API Status**: https://status.aigc-compliance.com
+- **Support**: support@aigc-compliance.com
 
-Run tests for all SDKs:
+## 📄 License
 
-```bash
-# Python
-cd python-sdk && python -m pytest
-
-# Node.js  
-cd nodejs-sdk && npm test
-
-# PHP
-cd php-sdk && vendor/bin/phpunit
-
-# Java
-cd java-sdk && mvn test
-
-# Go
-cd go-sdk && go test ./...
-```
+MIT License - see [LICENSE](LICENSE) file for details.
 
 ---
 
-## 📋 Project Structure
-
-```
-aigc-compilance-sdk/
-├── python-sdk/          # Python SDK implementation
-├── nodejs-sdk/          # Node.js/TypeScript SDK  
-├── php-sdk/             # PHP SDK implementation
-├── java-sdk/            # Java SDK implementation
-├── go-sdk/              # Go SDK implementation
-├── fastapi-implementation/  # Complete FastAPI backend
-├── IMPLEMENTATION_REPORT.md # Detailed implementation report
-└── README.md            # This file
-```
-
----
-
-## 🎯 Enterprise Features
-
-### Webhooks System
-```python
-# Register a webhook
-webhook_id = client.register_webhook(
-    url="https://your-domain.com/webhook",
-    events=["compliance.completed", "batch.finished"]
-)
-```
-
-### Batch Processing
-```python
-# Process multiple files
-job_id = client.batch_process([
-    "file1.jpg",
-    "file2.mp4", 
-    "file3.txt"
-])
-```
-
-### Analytics Dashboard
-```python
-# Get analytics data
-analytics = client.get_analytics(
-    start_date="2024-01-01",
-    end_date="2024-01-31",
-    metrics=["compliance_rate", "processing_time"]
-)
-```
-
----
-
-## 🛡️ Security & Compliance
-
-- **🔐 API Key Authentication** - Secure access control
-- **🚦 Rate Limiting** - Prevent abuse and ensure fair usage  
-- **📝 CORS Configuration** - Proper cross-origin handling
-- **🔍 Input Validation** - Comprehensive data validation
-- **🛡️ Security Headers** - Production security headers
-- **📊 Audit Logging** - Complete request/response logging
-
----
-
-## 🌟 What Makes This Special
-
-### ✅ **100% Documentation Compliance**
-Every feature promised in the official AIGC Compliance API documentation has been implemented and is fully functional.
-
-### ✅ **Production Ready**
-All SDKs and the backend are built with production best practices, including proper error handling, logging, testing, and documentation.
-
-### ✅ **Enterprise Grade**
-Includes advanced features like webhooks, batch processing, analytics, and comprehensive monitoring capabilities.
-
-### ✅ **Multi-Platform**
-Native SDKs for the 5 most popular programming languages, each following platform-specific best practices and conventions.
-
-### ✅ **Automated Publishing**
-Professional publication scripts that handle testing, building, and deploying to official package repositories.
-
----
-
-## 📞 Support & Documentation
-
-- **📚 Complete API Documentation** - Available in each SDK's README
-- **🔧 Troubleshooting Guides** - Common issues and solutions  
-- **💡 Best Practices** - Recommended usage patterns
-- **🎯 Enterprise Support** - Advanced features and configurations
-
----
-
-## 🎉 Mission Accomplished
-
-**This implementation makes the AIGC Compliance API documentation 100% real, functional, and ready for production use by clients worldwide.**
-
-Every endpoint, every feature, every promise made in the documentation is now completely implemented and ready to serve real customers.
-
----
-
-*Built with ❤️ by Senior Full-Stack Engineers*  
-*Status: ✅ Production Ready*
+**Need help?** Check our [comprehensive documentation](https://www.aigc-compliance.com/docs) or contact [support@aigc-compliance.com](mailto:support@aigc-compliance.com).
